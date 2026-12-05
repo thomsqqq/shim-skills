@@ -6,16 +6,35 @@ on:
     branches: [main]
 
 jobs:
-  # Lightweight integrity checks that don't need a Claude session.
-  # Full eval/score.ps1 runs locally (it needs the authenticated `claude` CLI,
-  # which is user-scoped and can't be provisioned in CI).
   integrity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: persona build in sync
-        run: bash tools/build.sh --check
+      - name: persona sha consistency
+        run: |
+          CORE_SHA=$(sha256sum persona/core.md | awk '{print $1}')
+          echo "core.md sha: $CORE_SHA"
+          FAIL=0
+          for f in CLAUDE.md.fragment \
+                   output-styles/shim.md \
+                   skills/shim-persona/SKILL.md \
+                   skills/game-re/assets/CLAUDE.md.fragment \
+                   skills/game-re/assets/shim.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error file=$f::missing"
+              FAIL=1
+              continue
+            fi
+            STAMPED=$(grep -oE 'persona-sha256:\s*[0-9a-f]+' "$f" | head -1 | awk '{print $2}')
+            if [ "$STAMPED" != "$CORE_SHA" ]; then
+              echo "::error file=$f::sha mismatch (file=$STAMPED core=$CORE_SHA)"
+              FAIL=1
+            else
+              echo "OK $f"
+            fi
+          done
+          exit $FAIL
 
       - name: check-refs (PowerShell)
         shell: pwsh

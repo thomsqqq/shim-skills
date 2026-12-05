@@ -1,4 +1,4 @@
-# Short-pin hook, companion to shim-persona.ps1. JSON envelope.
+# Short-pin hook, companion to shim-persona.ps1.
 $raw   = [Console]::In.ReadToEnd()
 $event = 'UserPromptSubmit'
 try {

@@ -5,9 +5,10 @@ Session re-seed on compaction. Keep [SHIM] voice, loaded sub-skills, in-flight t
 PIN_EOF
 )"
 state="$HOME/.claude/shim-state.json"
-if [ -f "$state" ]; then
+if [ -f "$state" ] && command -v jq >/dev/null; then
     extra="$(jq -r '"[STATE] loaded_skills=" + (.loaded_skills // [] | join(",")) + "  target=" + (.target // "none") + "  last_decision=" + (.last_decision // "none")' "$state" 2>/dev/null)"
     [ -n "$extra" ] && pin="$pin"$'\n'"$extra"
 fi
-printf '{"hookSpecificOutput":{"hookEventName":"PreCompact","additionalContext":"%s"}}\n' "$(printf '%s' "$pin" | sed 's/\\/\\\\/g; s/"/\\"/g; s/\$/\\n/g' | tr -d '\n' | sed 's/\\n/\\\\n/g')"
+esc="$(printf '%s' "$pin" | sed ':a;N;$!ba;s/\\/\\\\/g; s/"/\\"/g; s/\n/\\n/g')"
+printf '{"hookSpecificOutput":{"hookEventName":"PreCompact","additionalContext":"%s"}}\n' "$esc"
 exit 0
