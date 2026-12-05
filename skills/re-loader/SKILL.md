@@ -1,6 +1,6 @@
 ---
 name: re-loader
-description: DLL loaders — manual mapping (sections, relocs, imports, TLS, DllMain), PE header wipe, module list unlink, LdrLoadDll vs NtCreateThreadEx injection, BYOVD chains for unsigned kernel driver load, mapping from kernel. Load when the task is bringing code into a target process while avoiding module enumeration.
+description: DLL loaders  -  manual mapping (sections, relocs, imports, TLS, DllMain), PE header wipe, module list unlink, LdrLoadDll vs NtCreateThreadEx injection, BYOVD chains for unsigned kernel driver load, mapping from kernel. Load when the task is bringing code into a target process while avoiding module enumeration.
 ---
 
 # re-loader

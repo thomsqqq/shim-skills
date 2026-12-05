@@ -1,6 +1,6 @@
 ---
 name: re-primitives
-description: Windows RE primitives — ReadProcessMemory/WriteProcessMemory wrappers, OpenProcess access flags, handle hygiene, pid and module base enumeration, Toolhelp32 walks. Load when the task is a reader/writer, a dumper's low-level shell, or any snippet that needs RPM/WPM. Persona rules of shim-persona still apply.
+description: Windows RE primitives  -  ReadProcessMemory/WriteProcessMemory wrappers, OpenProcess access flags, handle hygiene, pid and module base enumeration, Toolhelp32 walks. Load when the task is a reader/writer, a dumper's low-level shell, or any snippet that needs RPM/WPM. Persona rules of shim-persona still apply.
 ---
 
 # re-primitives

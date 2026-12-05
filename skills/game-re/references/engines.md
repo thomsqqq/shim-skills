@@ -12,7 +12,7 @@
 | Unity IL2CPP | `GameAssembly.dll` | export `il2cpp_init`, metadata at `global-metadata.dat` |
 | Unity Mono | `mono-2.0-bdwgc.dll` | `mono_get_root_domain`, assembly list via `mono_assembly_foreach` |
 
-## Source 2 — entity list dump
+## Source 2  -  entity list dump
 
 ```cpp
 // chunk-based: 0x200 entries/chunk, index = (handle >> 9) | (handle & 0x1FF)
@@ -26,7 +26,7 @@ for (int i = 0; i < 512; ++i) {
 }
 ```
 
-## Unreal 4/5 — GObjects walk
+## Unreal 4/5  -  GObjects walk
 
 ```cpp
 // TUObjectArray: chunked, 64 * 65536 slots, element size 24 bytes (UE5)
@@ -41,7 +41,7 @@ for (int i = 0; i < count; ++i) {
 }
 ```
 
-## IL2CPP — metadata walk
+## IL2CPP  -  metadata walk
 
 1. `il2cpp_domain_get_assemblies(domain, &count)` -> array of `Il2CppAssembly*`
 2. Each assembly -> `image` -> `Il2CppImage`

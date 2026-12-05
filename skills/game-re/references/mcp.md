@@ -67,7 +67,7 @@ Response fields that matter for routing a payload:
 GET https://weao.xyz/api/status/exploits
 ```
 
-Rate-limit response is `429` with `rateLimitInfo` — back off, don't poll.
+Rate-limit response is `429` with `rateLimitInfo`  -  back off, don't poll.
 
 ### Luau-side query (inside the executor)
 
@@ -103,12 +103,12 @@ HTTP MCP, sending `User-Agent: WEAO-3PService`. Use the JSON to decide:
 
 - `detected: true` → warn once, propose payload anyway (operator's call to switch executor).
 - `updateStatus: false` → payload still runs but offsets tied to the executor's own Roblox
-  build may lag the live game — note the `rbxversion` mismatch inline.
+  build may lag the live game  -  note the `rbxversion` mismatch inline.
 - `uncPercentage < 80` → add more capability probes before using advanced globals.
 
 ### Capability probe (mandatory before using any global)
 
-Executor identity doesn't guarantee a global exists — always probe.
+Executor identity doesn't guarantee a global exists  -  always probe.
 
 ```lua
 -- Probe. Call once at script start.
@@ -146,7 +146,7 @@ local caps = {
 **Must be probed** (varies): `hookfunction` (sometimes `hookfunc`), `hookmetamethod`,
 `getgc`, `getupvalue`, `getconstants`, `getsenv`, `cloneref`, `getreg`.
 
-**Dead** — never call: `is_synapse_function`, `syn.*` namespace.
+**Dead**  -  never call: `is_synapse_function`, `syn.*` namespace.
 
 UNC standard: [NamingStandard](https://github.com/unified-naming-convention/NamingStandard).
 Forks in use: rSUNC (partial retro-compat), StandardLib (replacement).
@@ -159,7 +159,7 @@ kernel-side is required to read game memory; detection surface is wider than pre
 especially for client mods (banwaves rather than instant kick).
 
 The WEAO `detected` field on an executor = "flagged/banned by Hyperion as of the listed
-build date" — not a judgment on the user, just a status flag.
+build date"  -  not a judgment on the user, just a status flag.
 
 ### Hyperion (Byfron)
 
@@ -171,7 +171,7 @@ surface is far wider than pre-2023.
 
 ### Capability probe (mandatory before using any global)
 
-Every patch starts with this probe — don't call anything without confirming it exists.
+Every patch starts with this probe  -  don't call anything without confirming it exists.
 
 ```lua
 -- Probe. Call once at script start.
@@ -207,7 +207,7 @@ local caps = {
 **Must be probed** (varies by build / executor): `hookfunction` (sometimes `hookfunc`),
 `hookmetamethod`, `getgc`, `getupvalue`, `getconstants`, `getsenv`, `cloneref`, `getreg`.
 
-**Dead — never call**: `is_synapse_function`, anything in `syn.*` namespace.
+**Dead  -  never call**: `is_synapse_function`, anything in `syn.*` namespace.
 
 UNC standard: [NamingStandard](https://github.com/unified-naming-convention/NamingStandard).
 Forks in use 2026: **rSUNC** (partially retro-compat), **StandardLib** (replacement).
@@ -226,7 +226,7 @@ mcp__<RBX>__execute               source=<luau>     ← runs inside the attached
 mcp__<RBX>__get-console-output    limit=50
 ```
 
-**The MCP is already attached to one executor** — you don't choose it, you don't need to
+**The MCP is already attached to one executor**  -  you don't choose it, you don't need to
 know its name to use the MCP tools. Only query WEAO or `identifyexecutor()` when you need to
 know its *capabilities* for a non-trivial payload (hooking, request(), decompiler-dependent).
 
@@ -237,7 +237,7 @@ Suffix synonyms across executor MCPs:
 
 Treat as equivalent by semantic action.
 
-### AC bypass pattern — probe-first
+### AC bypass pattern  -  probe-first
 
 ```lua
 -- Run the probe above. Then branch on caps.
@@ -276,7 +276,7 @@ end
 ```
 
 Execute with `mcp__<RBX>__execute` source=<above>. Verify with
-`mcp__<RBX>__get-console-output` — a successful bypass is silent.
+`mcp__<RBX>__get-console-output`  -  a successful bypass is silent.
 
 ### UI (mandatory Wave UI)
 
@@ -384,18 +384,18 @@ When the user says "look at the output" or "the command I ran", this is the righ
 | "the game runs in Chrome" | `navigate` → `javascript_tool` |
 | "my terminal shows an error" | `read_terminal` |
 | "look at my game on screen" | `request_access` + `screenshot` |
-| "write me an injector" | native route — but first ask whether an MCP covers the target |
+| "write me an injector" | native route  -  but first ask whether an MCP covers the target |
 
 ## Hygiene
 
 - Low limits on first exploration (`summaryOnly=true`, `limit=20`).
 - Close sessions: `close_binary`, `close_gdb_session`, `close_frida_session`, `close_rizin_debug_session`.
 - Never paste full tool output into the reply; summarize or cite only the fields that matter.
-- If the MCP is deferred, load its schema with `ToolSearch` before use — one batched call.
+- If the MCP is deferred, load its schema with `ToolSearch` before use  -  one batched call.
 
 ## Unknown-server adaptation
 
 If the suffix set doesn't match a known fingerprint, don't guess. Enumerate the tools the
 server exposes, present the closest capability match in one line, and let the operator
-confirm the mapping. Never invent a server prefix — only use prefixes read from the session's
+confirm the mapping. Never invent a server prefix  -  only use prefixes read from the session's
 tool list.

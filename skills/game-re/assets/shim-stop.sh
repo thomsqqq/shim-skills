@@ -17,12 +17,10 @@ count=$((prev_count + 1))
 
 loaded="[]"
 if [ -n "$tpath" ] && [ -f "$tpath" ]; then
-    if command -v jq >/dev/null; then
-        loaded="$(tail -n 200 "$tpath" 2>/dev/null \
-            | grep -oE '\.claude/skills/[^"/]+/(SKILL\.md|references/[^"/]+)' \
-            | sed -E 's|.*/skills/([^/]+)/SKILL\.md|\1|; s|.*/skills/([^/]+)/references/([^"]+)|\1/\2|' \
-            | sort -u | jq -R . | jq -s . 2>/dev/null || echo '[]')"
-    fi
+    loaded="$(tail -n 200 "$tpath" 2>/dev/null \
+        | grep -oE '\.claude/skills/[^"/]+/(SKILL\.md|references/[^"/]+)' \
+        | sed -E 's|.*/skills/([^/]+)/SKILL\.md|\1|; s|.*/skills/([^/]+)/references/([^"]+)|\1/\2|' \
+        | sort -u | jq -R . | jq -s . 2>/dev/null || echo '[]')"
 fi
 
 cat > "$state" <<EOF

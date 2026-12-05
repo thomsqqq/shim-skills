@@ -1,6 +1,6 @@
 ---
 name: re-integrity
-description: Runtime integrity — module enumeration via Toolhelp32, SHA-256 of .text section with BCrypt, inline hook detection (jmp rel32 0xE9, mov rax imm64, jmp [rip+disp]), VirtualQuery MEM_PRIVATE on expected MEM_IMAGE region. Load when the task is detecting tampering, verifying modules, or scanning for patches.
+description: Runtime integrity  -  module enumeration via Toolhelp32, SHA-256 of .text section with BCrypt, inline hook detection (jmp rel32 0xE9, mov rax imm64, jmp [rip+disp]), VirtualQuery MEM_PRIVATE on expected MEM_IMAGE region. Load when the task is detecting tampering, verifying modules, or scanning for patches.
 ---
 
 # re-integrity

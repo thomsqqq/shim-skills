@@ -1,6 +1,6 @@
 ---
 name: re-engines
-description: Game engine internals — Source 2 entity list walk, Unreal Engine 4/5 GObjects and FUObjectItem array, Unity IL2CPP metadata and Mono assembly enumeration, offset schema walk, class/field iteration. Load when the question names an engine (Source, CS2, UE4, UE5, Unity, IL2CPP, Mono) or asks to walk entities/objects/classes.
+description: Game engine internals  -  Source 2 entity list walk, Unreal Engine 4/5 GObjects and FUObjectItem array, Unity IL2CPP metadata and Mono assembly enumeration, offset schema walk, class/field iteration. Load when the question names an engine (Source, CS2, UE4, UE5, Unity, IL2CPP, Mono) or asks to walk entities/objects/classes.
 ---
 
 # re-engines

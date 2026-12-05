@@ -52,7 +52,7 @@ Quick index: game → engine → AC → recommended stack.
 | Valheim | Unity | none (singleplayer), VAC-ish server mods multi | D3D11 | externe only |
 | Palworld | UE5 | none (basic multiplayer) | D3D11 | externe + manual map |
 | Minecraft Java | LWJGL | none / Vanilla Anti-Cheat | OpenGL | native agent via `-javaagent` or OpenGL wglSwapBuffers hook |
-| Minecraft Bedrock | custom | — | D3D11/UWP | externe (UWP needs AUMID handle) |
+| Minecraft Bedrock | custom |  -  | D3D11/UWP | externe (UWP needs AUMID handle) |
 
 ## Single-player / offline
 
@@ -84,4 +84,4 @@ Anything without netcode: externe RPM suffit, aucun AC. Focus sur `re-primitives
 4. Rendering column → `re-rendering` hook skeleton.
 5. Stack column tells you whether externe RPM suffit, whether un kernel driver est nécessaire, ou si seul DMA passe.
 
-Unknown target: open the executable in `pe-bear` or IDA, check imports — presence of `d3d12.dll`, `vulkan-1.dll`, `GameAssembly.dll`, `mono-2.0-bdwgc.dll`, `UnityPlayer.dll`, `EasyAntiCheat_x64.dll`, `BEDaisy.sys` tells you most of the row in 10 seconds.
+Unknown target: open the executable in `pe-bear` or IDA, check imports  -  presence of `d3d12.dll`, `vulkan-1.dll`, `GameAssembly.dll`, `mono-2.0-bdwgc.dll`, `UnityPlayer.dll`, `EasyAntiCheat_x64.dll`, `BEDaisy.sys` tells you most of the row in 10 seconds.

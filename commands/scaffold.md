@@ -2,10 +2,10 @@
 description: Copy a shim-skills template into the current directory. Usage: /scaffold external-reader | overlay-d3d11 | kmdf-driver [dest]
 ---
 
-Argument: `$ARGUMENTS` — one of:
-- `external-reader` — RPM shell (pid-by-name, mod-base, templated `rd<T>`, `wmain`)
-- `overlay-d3d11` — topmost WS_EX_TRANSPARENT window + D3D11 swapchain + resize path
-- `kmdf-driver` — minimal kernel driver with one IOCTL (`IOCTL_READ_MEM`, METHOD_BUFFERED)
+Argument: `$ARGUMENTS`  -  one of:
+- `external-reader`  -  RPM shell (pid-by-name, mod-base, templated `rd<T>`, `wmain`)
+- `overlay-d3d11`  -  topmost WS_EX_TRANSPARENT window + D3D11 swapchain + resize path
+- `kmdf-driver`  -  minimal kernel driver with one IOCTL (`IOCTL_READ_MEM`, METHOD_BUFFERED)
 
 Optional second arg: destination directory. Defaults to the current working directory.
 

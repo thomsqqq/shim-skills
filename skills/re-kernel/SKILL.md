@@ -1,6 +1,6 @@
 ---
 name: re-kernel
-description: Windows kernel drivers — KMDF skeleton, DriverEntry, device + symlink, single IOCTL contract (METHOD_BUFFERED CTL_CODE), ObRegisterCallbacks with altitude string, pre-op mask of PROCESS_VM_READ/WRITE/OPERATION/CREATE_THREAD/DUP_HANDLE. Load when the task names a driver, IOCTL, kernel callback, or MmCopyMemory.
+description: Windows kernel drivers  -  KMDF skeleton, DriverEntry, device + symlink, single IOCTL contract (METHOD_BUFFERED CTL_CODE), ObRegisterCallbacks with altitude string, pre-op mask of PROCESS_VM_READ/WRITE/OPERATION/CREATE_THREAD/DUP_HANDLE. Load when the task names a driver, IOCTL, kernel callback, or MmCopyMemory.
 ---
 
 # re-kernel

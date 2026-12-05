@@ -19,7 +19,7 @@ if [ -f "$ASSETS/shim-persona.sh" ]; then
 elif [ -f "$ROOT/hooks/shim-persona.sh" ]; then
     SRC="root"
 else
-    echo "[shim] ERROR: no assets found — run tools/build.sh first, or install via 'npx skills add'" >&2
+    echo "[shim] ERROR: no assets found  -  run tools/build.sh first, or install via 'npx skills add'" >&2
     exit 1
 fi
 

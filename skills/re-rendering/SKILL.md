@@ -1,6 +1,6 @@
 ---
 name: re-rendering
-description: Overlay rendering backends beyond D3D11 — D3D9 EndScene hook, D3D12 ExecuteCommandLists / Present hook with resource transitions, Vulkan QueuePresentKHR + layer injection, OpenGL wglSwapBuffers hook. ImGui backends for each. Load when the target is not a D3D11 game and an external overlay is not acceptable (internal overlay required).
+description: Overlay rendering backends beyond D3D11  -  D3D9 EndScene hook, D3D12 ExecuteCommandLists / Present hook with resource transitions, Vulkan QueuePresentKHR + layer injection, OpenGL wglSwapBuffers hook. ImGui backends for each. Load when the target is not a D3D11 game and an external overlay is not acceptable (internal overlay required).
 ---
 
 # re-rendering

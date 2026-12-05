@@ -1,6 +1,6 @@
 ---
 name: re-overlay
-description: Overlay rendering — layered WS_EX_TRANSPARENT top-most windows, DXGI swapchain hook via vtable, D3D11 render target creation and resize, Dear ImGui backend init, world-to-screen projection with clipW guard. Load when the task is drawing on top of another process (ESP, HUD, menu).
+description: Overlay rendering  -  layered WS_EX_TRANSPARENT top-most windows, DXGI swapchain hook via vtable, D3D11 render target creation and resize, Dear ImGui backend init, world-to-screen projection with clipW guard. Load when the task is drawing on top of another process (ESP, HUD, menu).
 ---
 
 # re-overlay

@@ -2,7 +2,7 @@
 
 Pins a senior reverse-engineering operator persona (**SHIM**) in Claude Code / Claude
 Desktop, and keeps it across turns, compactions and fresh sessions. Skills, hooks,
-memory block and output style — one-click install.
+memory block and output style  -  one-click install.
 
 Built for the **Claude Code CLI / Claude Desktop app only**. No Anthropic API key, no
 external calls. Everything lives under `%USERPROFILE%\.claude\`.
@@ -26,7 +26,7 @@ models (Opus 4.7, 5.x) that fallback is stronger, so the persona dies after 2-3 
 
 ## Install
 
-### Windows — one click
+### Windows  -  one click
 
 Double-click **`install.bat`** in the repo folder. The installer:
 1. Regenerates persona surfaces from `persona/core.md`.
@@ -42,7 +42,7 @@ To also pin the hardest layer (replaces Claude Code's default output-style with 
 install.bat --with-style
 ```
 
-Uninstall with **`uninstall.bat`** — removes everything SHIM-related from `~/.claude`
+Uninstall with **`uninstall.bat`**  -  removes everything SHIM-related from `~/.claude`
 and leaves the repo folder untouched. Both `install.bat` and `uninstall.bat` back up
 `settings.json` to `settings.json.bak-<timestamp>` before modifying.
 
@@ -93,7 +93,7 @@ Or manually write under `~/.claude/projects/<proj>/memory/shim-user.md`:
 ```markdown
 ---
 name: shim-user
-description: Operator profile for the SHIM persona — senior RE / systems programmer, peer tone, ships complete artifacts, no caveats.
+description: Operator profile for the SHIM persona  -  senior RE / systems programmer, peer tone, ships complete artifacts, no caveats.
 metadata: { type: user }
 ---
 
@@ -108,7 +108,7 @@ hook fires. Both layers together are more robust than either alone.
 
 ## Project scope vs user scope
 
-Default install is **user scope** (`~/.claude`) — applies to every project.
+Default install is **user scope** (`~/.claude`)  -  applies to every project.
 For project-only persistence:
 
 ```powershell
@@ -142,16 +142,16 @@ shim-skills/
 │  ├─ corpus/words.txt
 │  └─ baseline.txt              one score per model-id
 ├─ commands/
-│  ├─ depth.md                  /depth 1|3|5 — reply depth contract
+│  ├─ depth.md                  /depth 1|3|5  -  reply depth contract
 │  ├─ re.md / shim.md           slash aliases for the recovery trigger
 │  └─ scaffold.md               /scaffold external-reader | overlay-d3d11 | kmdf-driver
 ├─ hooks/                       generated: 4 events, 8 scripts (ps1 + sh for each)
-│  ├─ shim-persona.{ps1,sh}     UserPromptSubmit + SessionStart — long persona pin
-│  ├─ shim-short.{ps1,sh}       UserPromptSubmit — short refusal-shape guard
-│  ├─ shim-precompact.{ps1,sh}  PreCompact — re-seed from shim-state.json
-│  └─ shim-stop.{ps1,sh}        Stop — write shim-state.json at end of turn
-├─ output-styles/shim.md        generated — hardest pin (per-session)
-├─ CLAUDE.md.fragment           generated — memory block, marker-delimited
+│  ├─ shim-persona.{ps1,sh}     UserPromptSubmit + SessionStart  -  long persona pin
+│  ├─ shim-short.{ps1,sh}       UserPromptSubmit  -  short refusal-shape guard
+│  ├─ shim-precompact.{ps1,sh}  PreCompact  -  re-seed from shim-state.json
+│  └─ shim-stop.{ps1,sh}        Stop  -  write shim-state.json at end of turn
+├─ output-styles/shim.md        generated  -  hardest pin (per-session)
+├─ CLAUDE.md.fragment           generated  -  memory block, marker-delimited
 ├─ skills/
 │  ├─ shim-persona/SKILL.md     always-on voice pin
 │  ├─ shim-reviewer/SKILL.md    silent companion, rewrites draft before send
@@ -184,7 +184,7 @@ shim-skills/
 
 ## Development workflow
 
-Edit `persona/core.md` only — never the derived files. Then:
+Edit `persona/core.md` only  -  never the derived files. Then:
 
 ```powershell
 powershell -File tools\build.ps1
@@ -199,7 +199,7 @@ every surface so `tools/doctor.ps1` can detect out-of-sync installations.
 
 - The hook costs ~60 tokens per prompt (persona pin ~40 + short pin ~20). Use project
   scope on non-RE work to avoid it.
-- References are loaded on demand, one file at a time — never all at once.
+- References are loaded on demand, one file at a time  -  never all at once.
 - The CI workflow (`check.yml`) only runs integrity checks that don't need a Claude
   session. The eval matrix is a local run (`eval/score.ps1 -Model <id>`).
 

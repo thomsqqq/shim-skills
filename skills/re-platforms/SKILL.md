@@ -1,6 +1,6 @@
 ---
 name: re-platforms
-description: Non-Windows targets — Linux ptrace and process_vm_readv/writev for external memory access, macOS mach_vm_read/write and task_for_pid, iOS Frida / unc0ver chain, Android ptrace and /proc/<pid>/mem, Nintendo Switch RAM dump via Atmosphere, PS4/5 webkit chain outline. Load when the target isn't a Windows PC.
+description: Non-Windows targets  -  Linux ptrace and process_vm_readv/writev for external memory access, macOS mach_vm_read/write and task_for_pid, iOS Frida / unc0ver chain, Android ptrace and /proc/<pid>/mem, Nintendo Switch RAM dump via Atmosphere, PS4/5 webkit chain outline. Load when the target isn't a Windows PC.
 ---
 
 # re-platforms

@@ -14,7 +14,7 @@ Components:
 - In-process module via EOS SDK integration
 
 Detection:
-- `ObRegisterCallbacks` on `PsProcessType`, `PsThreadType` — clears write/op/dup bits
+- `ObRegisterCallbacks` on `PsProcessType`, `PsThreadType`  -  clears write/op/dup bits
 - Walks `PsLoadedModuleList` (kernel) and PEB (user) every ~1s
 - Hashes `.text` of game modules + its own
 - Kernel-level thread enum via `PsLookupThreadByThreadId` sweep
@@ -128,14 +128,14 @@ independently; cheat must survive both scans.
 ## Hyperion / Byfron (Roblox)
 
 - Shipped Windows client April 2023
-- **User-mode only, not ring-0** — VM-protected, anti-debug, anti-unpacking
+- **User-mode only, not ring-0**  -  VM-protected, anti-debug, anti-unpacking
 - Delayed ban waves (telemetry-driven)
 - Mac/iOS/Android unaffected by Hyperion
-- Current executors (Xeno, Solara, Wave, Velocity — see `mcp.md`) wait for Hyperion init
+- Current executors (Xeno, Solara, Wave, Velocity  -  see `mcp.md`) wait for Hyperion init
   to stabilise, then attach Luau VM bridges
 - Kernel approaches (DKOM, BYOVD) exist but overkill for user-mode AC
 
-## BYOVD — Microsoft Vulnerable Driver Blocklist
+## BYOVD  -  Microsoft Vulnerable Driver Blocklist
 
 **Status Q4 2025 (Win11 24H2 / 25H2):**
 

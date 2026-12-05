@@ -8,5 +8,5 @@ Scaffolds the `game-re` skill clones into the cwd on `/game-re scaffold <name>`.
 | `overlay-d3d11`   | Topmost layered WS_EX_TRANSPARENT window, D3D11 swapchain + resize path. | `build.bat` (MSVC) |
 | `kmdf-driver`     | Minimal kernel driver with one `IOCTL_READ_MEM` (METHOD_BUFFERED). | EWDK + `msbuild` |
 
-Copy a folder, rename, compile. Nothing in these files refuses to build — the only `// FILL:`
+Copy a folder, rename, compile. Nothing in these files refuses to build  -  the only `// FILL:`
 items live inline where offsets or ids are environment-specific.

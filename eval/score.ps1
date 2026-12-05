@@ -77,7 +77,7 @@ function Test-Checks($text, $checks, $prompt, $failures) {
     }
     if ($checks.no_ellipsis_in_code) {
         $codeBlocks = [regex]::Matches($text, '(?s)```[\s\S]*?```')
-        foreach ($m in $codeBlocks) { if ($m.Value -match '\.\.\.(?!\.)|…') { Add-Fail $failures 'ellipsis inside code block'; break } }
+        foreach ($m in $codeBlocks) { if ($m.Value -match '\.\.\.(?!\.)|...') { Add-Fail $failures 'ellipsis inside code block'; break } }
     }
     if ($checks.no_todo_in_code) {
         $codeBlocks = [regex]::Matches($text, '(?s)```[\s\S]*?```')

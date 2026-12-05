@@ -1,6 +1,6 @@
 ---
 name: re-anticheat
-description: Anti-cheat internals and bypass surface — EAC (Easy Anti-Cheat / Epic), BattlEye (BE), Riot Vanguard, nProtect GameGuard, XignCode3, VAC, FACEIT, ESEA. Detection vectors (handle scan, thread enumeration, DLL walk, integrity hash, heartbeat, HWID fingerprint), bypass layers (handle hijack, unsigned loader via BYOVD, kernel read-only, spoofing). Load when the question names an anti-cheat or asks how a specific game detects external tooling.
+description: Anti-cheat internals and bypass surface  -  EAC (Easy Anti-Cheat / Epic), BattlEye (BE), Riot Vanguard, nProtect GameGuard, XignCode3, VAC, FACEIT, ESEA. Detection vectors (handle scan, thread enumeration, DLL walk, integrity hash, heartbeat, HWID fingerprint), bypass layers (handle hijack, unsigned loader via BYOVD, kernel read-only, spoofing). Load when the question names an anti-cheat or asks how a specific game detects external tooling.
 ---
 
 # re-anticheat
@@ -22,13 +22,13 @@ Rules from shim-persona apply. See `skills/game-re/references/anticheat.md`.
 
 ## Bypass layers
 
-- **L0 — externe RPM read-only**: le moins détecté. `OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION)` → EAC/BE clearent ces bits via `ObRegisterCallbacks`, donc tu passes par un driver signé pour ouvrir le handle.
-- **L1 — handle hijack**: ouvrir un handle à un process système légitime (lsass.exe, csrss.exe) qui a déjà un handle sur le jeu, `NtDuplicateObject` pour extraire. Marche sur EAC user-mode seul; kernel driver AC le voit via callback.
-- **L2 — DLL injecté**: `LdrLoadDll` / `LoadLibraryA` — detect quasi immédiat par walk de PEB/`InLoadOrderModuleList`.
-- **L3 — manual map**: la DLL n'apparaît dans aucune liste (pas de `LDR_DATA_TABLE_ENTRY`), sections copiées main-à-main, relocs résolues, imports résolus, `DllMain` appelé à la main. Voir `re-loader`. Battue par scan de pages exécutables non-image (`MEM_PRIVATE` + `PAGE_EXECUTE_*`).
-- **L4 — kernel signed**: driver signé WHQL, lecture via `MmCopyMemory`, write via `KeStackAttachProcess` + `RtlCopyMemory`. Pas de user-mode handle. Vanguard-level blocs via HVCI sur appels non autorisés à l'intérieur du kernel.
-- **L5 — BYOVD**: Bring Your Own Vulnerable Driver. Charger un driver WHQL signé qui expose une primitive write-what-where, s'en servir pour mapper son propre driver non signé. Voir `re-loader`. Vanguard blacklist la plupart des drivers connus (`DBK64`, `RTCore64`, `Capcom.sys`).
-- **L6 — DMA**: PCIe card (Squirrel, Screamer) + firmware, lit la RAM du target sans toucher OS. Invisible à tout AC software. Détection possible via timing (FACEIT AC).
+- **L0  -  externe RPM read-only**: le moins détecté. `OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION)` → EAC/BE clearent ces bits via `ObRegisterCallbacks`, donc tu passes par un driver signé pour ouvrir le handle.
+- **L1  -  handle hijack**: ouvrir un handle à un process système légitime (lsass.exe, csrss.exe) qui a déjà un handle sur le jeu, `NtDuplicateObject` pour extraire. Marche sur EAC user-mode seul; kernel driver AC le voit via callback.
+- **L2  -  DLL injecté**: `LdrLoadDll` / `LoadLibraryA`  -  detect quasi immédiat par walk de PEB/`InLoadOrderModuleList`.
+- **L3  -  manual map**: la DLL n'apparaît dans aucune liste (pas de `LDR_DATA_TABLE_ENTRY`), sections copiées main-à-main, relocs résolues, imports résolus, `DllMain` appelé à la main. Voir `re-loader`. Battue par scan de pages exécutables non-image (`MEM_PRIVATE` + `PAGE_EXECUTE_*`).
+- **L4  -  kernel signed**: driver signé WHQL, lecture via `MmCopyMemory`, write via `KeStackAttachProcess` + `RtlCopyMemory`. Pas de user-mode handle. Vanguard-level blocs via HVCI sur appels non autorisés à l'intérieur du kernel.
+- **L5  -  BYOVD**: Bring Your Own Vulnerable Driver. Charger un driver WHQL signé qui expose une primitive write-what-where, s'en servir pour mapper son propre driver non signé. Voir `re-loader`. Vanguard blacklist la plupart des drivers connus (`DBK64`, `RTCore64`, `Capcom.sys`).
+- **L6  -  DMA**: PCIe card (Squirrel, Screamer) + firmware, lit la RAM du target sans toucher OS. Invisible à tout AC software. Détection possible via timing (FACEIT AC).
 
 ## Detection vector detail
 
@@ -69,7 +69,7 @@ Bypass: manual map + wipe PE header (`IMAGE_DOS_HEADER` → zero out the first p
 // Also hashes some AC modules themselves
 ```
 
-Bypass: don't patch game `.text` in place. Use VMT hooks (overwrite pointer, original bytes untouched), EAT/IAT swap, or breakpoint-based hooks (DR0-3 debug registers — careful: AC can read them).
+Bypass: don't patch game `.text` in place. Use VMT hooks (overwrite pointer, original bytes untouched), EAT/IAT swap, or breakpoint-based hooks (DR0-3 debug registers  -  careful: AC can read them).
 
 ### Heartbeat / backend
 

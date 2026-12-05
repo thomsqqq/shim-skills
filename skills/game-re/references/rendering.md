@@ -4,7 +4,7 @@
 
 Covers D3D9, D3D11 (see also `overlay.md`), D3D12, Vulkan, OpenGL. For each: hook point, resize path, ImGui init.
 
-## D3D9 — Source 1 (CS:GO legacy, TF2, Apex via Titanfall engine)
+## D3D9  -  Source 1 (CS:GO legacy, TF2, Apex via Titanfall engine)
 
 Hook point: `IDirect3DDevice9::EndScene` (vtable index 42) or `Present` (index 17).
 
@@ -46,9 +46,9 @@ void* endScene = vt[42];
 // patch vtable at [42] (if not game-side protected) or use MinHook on endScene
 ```
 
-Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link d3d9.lib /OUT:hook.dll`. First failure point: certains jeux rebindent la vtable à chaque frame — hook la fonction elle-même via trampoline.
+Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link d3d9.lib /OUT:hook.dll`. First failure point: certains jeux rebindent la vtable à chaque frame  -  hook la fonction elle-même via trampoline.
 
-## D3D12 — UE5, modern engines
+## D3D12  -  UE5, modern engines
 
 Hook points: `IDXGISwapChain3::Present` [8] + `ID3D12CommandQueue::ExecuteCommandLists` [54] (to catch the command queue; needed to render into the swapchain).
 
@@ -138,9 +138,9 @@ HRESULT STDMETHODCALLTYPE hkPresent(IDXGISwapChain3* sc, UINT sync, UINT flags) 
 }
 ```
 
-Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link d3d12.lib dxgi.lib`. First failure point: `g_cq` reste null parce que ExecuteCommandLists n'est jamais hooked assez tôt — hook les deux au démarrage via dummy device + swapchain.
+Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link d3d12.lib dxgi.lib`. First failure point: `g_cq` reste null parce que ExecuteCommandLists n'est jamais hooked assez tôt  -  hook les deux au démarrage via dummy device + swapchain.
 
-## Vulkan — VR titles, some modern engines
+## Vulkan  -  VR titles, some modern engines
 
 Hook point: `vkQueuePresentKHR`. Loader injection via `VK_LAYER_PATH` env or implicit layer manifest.
 
@@ -158,9 +158,9 @@ VkResult VKAPI_CALL hkQueuePresent(VkQueue q, const VkPresentInfoKHR* info) {
 
 Simplest injection: ship a Vulkan layer DLL + a manifest `.json` and set `VK_INSTANCE_LAYERS` or drop the manifest in `HKLM\SOFTWARE\Khronos\Vulkan\ImplicitLayers`.
 
-Build: layer DLL, loader picks it up automatically. First failure point: certains runtimes désactivent implicit layers via `VK_LOADER_DISABLE_IMPLICIT_LAYERS=1` — fallback sur hook de `GetDeviceProcAddr`.
+Build: layer DLL, loader picks it up automatically. First failure point: certains runtimes désactivent implicit layers via `VK_LOADER_DISABLE_IMPLICIT_LAYERS=1`  -  fallback sur hook de `GetDeviceProcAddr`.
 
-## OpenGL — Minecraft Java, older titles
+## OpenGL  -  Minecraft Java, older titles
 
 Hook point: `wglSwapBuffers` (exported by `opengl32.dll`).
 
@@ -189,4 +189,4 @@ BOOL WINAPI hkSwapBuffers(HDC hdc) {
 }
 ```
 
-Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link opengl32.lib user32.lib gdi32.lib`. First failure point: Minecraft lance une JVM dont l'OpenGL context vit dans un thread différent — faire tourner ImGui depuis le même thread que le GL context ou utiliser `wglMakeCurrent` autour du draw.
+Build: `cl /std:c++20 /O2 /LD dllmain.cpp /link opengl32.lib user32.lib gdi32.lib`. First failure point: Minecraft lance une JVM dont l'OpenGL context vit dans un thread différent  -  faire tourner ImGui depuis le même thread que le GL context ou utiliser `wglMakeCurrent` autour du draw.
