@@ -21,11 +21,12 @@ if /i "%~1"=="--with-style" set "WITHSTYLE=-WithStyle"
 :: ---------------------------------------------------------------------------
 echo [1/6] Checking PowerShell...
 where powershell >nul 2>&1
-if %errorlevel% neq 0 (
+if errorlevel 1 (
   echo.
   echo [error] powershell.exe not found on PATH.
-  echo         SHIM requires PowerShell 5+ (built-in on Windows 10/11).
-  pause & exit /b 1
+  echo         SHIM requires PowerShell 5+ ^(built-in on Windows 10/11^).
+  pause
+  exit /b 1
 )
 echo        PowerShell found.
 
@@ -36,14 +37,16 @@ echo [2/6] Checking repo layout...
 if not exist "tools\install.ps1" (
   echo.
   echo [error] tools\install.ps1 is missing.
-  echo         Run install.bat from the repo folder (next to tools\, skills\, hooks\).
-  pause & exit /b 1
+  echo         Run install.bat from the repo folder ^(next to tools\, skills\, hooks\^).
+  pause
+  exit /b 1
 )
 if not exist "persona\core.md" (
   echo.
   echo [error] persona\core.md is missing.
   echo         The repo is incomplete. Re-clone or re-download the archive.
-  pause & exit /b 1
+  pause
+  exit /b 1
 )
 echo        Repo layout OK.
 
@@ -56,18 +59,18 @@ echo        Repo layout OK.
 echo [3/6] Running installer...
 echo.
 powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "tools\install.ps1" %WITHSTYLE%
-set "RC=%ERRORLEVEL%"
+set "RC=!ERRORLEVEL!"
 echo.
 
-if not "%RC%"=="0" (
+if not "!RC!"=="0" (
   echo ============================================
-  echo   Installation FAILED (exit code %RC%).
+  echo   Installation FAILED ^(exit code !RC!^).
   echo   See the output above for the failing step.
   echo   Try running install.bat as Administrator.
   echo ============================================
   echo.
   pause
-  exit /b %RC%
+  exit /b !RC!
 )
 
 echo ============================================

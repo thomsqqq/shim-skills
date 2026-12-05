@@ -26,10 +26,11 @@ pause >nul
 :: ---------------------------------------------------------------------------
 echo [1/2] Checking PowerShell...
 where powershell >nul 2>&1
-if %errorlevel% neq 0 (
+if errorlevel 1 (
   echo.
   echo [error] powershell.exe not found on PATH.
-  pause & exit /b 1
+  pause
+  exit /b 1
 )
 echo        PowerShell found.
 
@@ -45,17 +46,17 @@ if not exist "tools\uninstall.ps1" (
 )
 
 powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "tools\uninstall.ps1"
-set "RC=%ERRORLEVEL%"
+set "RC=!ERRORLEVEL!"
 echo.
 
-if not "%RC%"=="0" (
+if not "!RC!"=="0" (
   echo ============================================
-  echo   Uninstall FAILED (exit code %RC%).
+  echo   Uninstall FAILED ^(exit code !RC!^).
   echo   See the output above.
   echo ============================================
   echo.
   pause
-  exit /b %RC%
+  exit /b !RC!
 )
 
 echo ============================================
