@@ -1,0 +1,36 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  # Lightweight integrity checks that don't need a Claude session.
+  # Full eval/score.ps1 runs locally (it needs the authenticated `claude` CLI,
+  # which is user-scoped and can't be provisioned in CI).
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: persona build in sync
+        run: bash tools/build.sh --check
+
+      - name: check-refs (PowerShell)
+        shell: pwsh
+        run: pwsh tools/check-refs.ps1
+
+      - name: probes.json is valid
+        run: jq empty eval/probes.json
+
+      - name: all SKILL.md have frontmatter
+        run: |
+          fail=0
+          for f in skills/*/SKILL.md; do
+            if ! head -n1 "$f" | grep -q '^---$'; then
+              echo "::error file=$f::missing frontmatter"
+              fail=1
+            fi
+          done
+          exit $fail
