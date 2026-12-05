@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build archive
+        run: |
+          VER="${GITHUB_REF_NAME}"
+          NAME="shim-skills-${VER}"
+          mkdir -p dist
+          git archive --format=zip --prefix="${NAME}/" -o "dist/${NAME}.zip" HEAD
+          cd dist
+          sha256sum "${NAME}.zip" > "${NAME}.zip.sha256"
+          cat "${NAME}.zip.sha256"
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.sha256
+          generate_release_notes: true
+          body: |
+            `shim-skills ${{ github.ref_name }}`
+
+            Install from this archive without cloning:
+
+            ```powershell
+            $v = '${{ github.ref_name }}'
+            iwr "https://github.com/${{ github.repository }}/releases/download/$v/shim-skills-$v.zip" -OutFile shim.zip
+            iwr "https://github.com/${{ github.repository }}/releases/download/$v/shim-skills-$v.zip.sha256" -OutFile shim.zip.sha256
+            $expected = (Get-Content shim.zip.sha256).Split()[0]
+            $actual = (Get-FileHash shim.zip -Algorithm SHA256).Hash.ToLower()
+            if ($actual -ne $expected) { throw "hash mismatch" }
+            Expand-Archive shim.zip -DestinationPath .
+            cd "shim-skills-$v"
+            powershell -ExecutionPolicy Bypass -File skills/game-re/scripts/bootstrap.ps1
+            ```

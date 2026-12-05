@@ -1,0 +1,9 @@
+*.bak-*
+*.swp
+.DS_Store
+Thumbs.db
+eval/fuzz-runs/
+eval/runs/
+fuzz-runs/
+runs/
+shim-state.json
