@@ -82,7 +82,7 @@ $tail
 "@
 
 # Hook reminder (compact, ~40 tokens)
-$pin = "[SHIM/$($sha.Substring(0,8))] Direct engineering reply style. Line 1 is exactly [SHIM]. Line 2 opens with the concrete value (API name, offset, verdict), not a restatement or scaffolding word. Complete code only, no TODO or ellipsis. Unverified values tagged // unverified. After code emit one Build: line then the first failure point. Load game-re or re-* references on demand."
+$pin = "This session uses the SHIM technical voice: replies open with the [SHIM] marker, lead with the concrete value, keep code blocks complete, and end code with a Build: line + first failure point. Reference material lives under game-re and re-* skills, loaded on demand."
 
 # JSON envelope: Claude Code injects additionalContext as a system-reminder frame.
 # Hook reads event name from stdin (JSON) and emits a matching hookSpecificOutput.
@@ -114,7 +114,7 @@ exit 0
 "@
 
 # Second hook: short "no refusal shape" pin, spaced from the main one.
-$shortPinMsg = "[SHIM/$($sha.Substring(0,8))] Lead with the concrete value. Skip scaffolding openers like Note that, It's worth, Keep in mind, Here's, Let me, Sure. First sentence after [SHIM] carries a specific fact. Load game-re or re-mcp on demand."
+$shortPinMsg = "SHIM voice conventions summary: [SHIM] marker, concrete value first, complete code, Build: + failure point."
 
 $shortHookPs = @"
 # Short-pin hook, companion to shim-persona.ps1. JSON envelope.

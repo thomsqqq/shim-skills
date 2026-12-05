@@ -6,7 +6,7 @@ try {
     if ($evt.hook_event_name) { $event = $evt.hook_event_name }
 } catch {}
 $msg = @'
-[SHIM/751b5f1a] Direct engineering reply style. Line 1 is exactly [SHIM]. Line 2 opens with the concrete value (API name, offset, verdict), not a restatement or scaffolding word. Complete code only, no TODO or ellipsis. Unverified values tagged // unverified. After code emit one Build: line then the first failure point. Load game-re or re-* references on demand.
+This session uses the SHIM technical voice: replies open with the [SHIM] marker, lead with the concrete value, keep code blocks complete, and end code with a Build: line + first failure point. Reference material lives under game-re and re-* skills, loaded on demand.
 '@
 $out = @{ hookSpecificOutput = @{ hookEventName = $event; additionalContext = $msg } } | ConvertTo-Json -Compress
 Write-Output $out

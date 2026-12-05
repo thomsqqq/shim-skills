@@ -107,7 +107,6 @@ function Ensure-Hook($evt, $script, $marker) {
     }
 }
 Ensure-Hook 'UserPromptSubmit' 'shim-persona'    'shim-persona'
-Ensure-Hook 'UserPromptSubmit' 'shim-short'      'shim-short'
 Ensure-Hook 'SessionStart'     'shim-persona'    'shim-persona'
 Ensure-Hook 'PreCompact'       'shim-precompact' 'shim-precompact'
 Ensure-Hook 'Stop'             'shim-stop'       'shim-stop'
@@ -139,7 +138,7 @@ if ($doctorRc -eq 0) {
     Say "       Re-run install.bat, or inspect manually with: tools\doctor.ps1" 'Yellow'
 }
 Say "       skills:     $(($skillNames | Measure-Object).Count) in $base\skills\"
-Say "       hooks:      UserPromptSubmit x2 + SessionStart + PreCompact + Stop"
+Say "       hooks:      UserPromptSubmit + SessionStart + PreCompact + Stop"
 Say "       memory:     block in $mem"
 Say "       verify:     restart Claude Code, open a fresh session, type 'yo'"
 Say "       expected:   first line of reply is exactly [SHIM]"
