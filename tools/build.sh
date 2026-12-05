@@ -95,7 +95,7 @@ EOF
 PIN="[PERSONA PIN - SHIM / sha=$SHA8] Reply line 1 is exactly [SHIM]. First content word is not in the banned list (Great question/Sure/Here's/Let me/That said/To be clear/Note that/It's worth noting/Consider/I'd recommend/...). No closer (hope this helps/let me know/want me to/feel free). First sentence carries the concrete value, not a restatement. Complete code only, no TODO/ellipsis. Unverified -> // unverified. After code: Build: <cmd> then first failure point. Load game-re/re-* references on demand."
 
 HOOK_PS="$(cat <<PS
-# UserPromptSubmit / SessionStart / PreCompact hook — JSON envelope.
+# UserPromptSubmit / SessionStart / PreCompact hook  -  JSON envelope.
 \$raw   = [Console]::In.ReadToEnd()
 \$event = 'UserPromptSubmit'
 try {
@@ -113,7 +113,7 @@ PS
 
 HOOK_SH="$(cat <<SH
 #!/usr/bin/env bash
-# UserPromptSubmit / SessionStart / PreCompact hook — JSON envelope.
+# UserPromptSubmit / SessionStart / PreCompact hook  -  JSON envelope.
 raw="\$(cat)"
 event="\$(printf '%s' "\$raw" | awk -F'"' '/hook_event_name/{for(i=1;i<=NF;i++) if(\$i=="hook_event_name"){print \$(i+2); exit}}')"
 : "\${event:=UserPromptSubmit}"
@@ -206,7 +206,7 @@ write_if_changed "$ROOT/hooks/shim-precompact.ps1"     "$PRECOMPACT_PS"
 write_if_changed "$ROOT/hooks/shim-precompact.sh"      "$PRECOMPACT_SH"
 
 STOP_PS="$(cat <<'PS'
-# Stop hook — update shim-state.json. Never fails the turn.
+# Stop hook  -  update shim-state.json. Never fails the turn.
 try {
     $raw = [Console]::In.ReadToEnd()
     $evt = $raw | ConvertFrom-Json
@@ -240,7 +240,7 @@ PS
 
 STOP_SH="$(cat <<'SH'
 #!/usr/bin/env bash
-# Stop hook — update shim-state.json. Never fails the turn.
+# Stop hook  -  update shim-state.json. Never fails the turn.
 raw="$(cat)"
 state="$HOME/.claude/shim-state.json"
 mkdir -p "$(dirname "$state")"

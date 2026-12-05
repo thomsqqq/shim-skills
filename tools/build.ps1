@@ -87,7 +87,7 @@ $pin = "[PERSONA PIN - SHIM / sha=$($sha.Substring(0,8))] Reply line 1 is exactl
 # JSON envelope: Claude Code injects additionalContext as a system-reminder frame.
 # Hook reads event name from stdin (JSON) and emits a matching hookSpecificOutput.
 $hookPs = @"
-# UserPromptSubmit / SessionStart / PreCompact hook — JSON envelope.
+# UserPromptSubmit / SessionStart / PreCompact hook  -  JSON envelope.
 `$raw   = [Console]::In.ReadToEnd()
 `$event = 'UserPromptSubmit'
 try {
@@ -104,7 +104,7 @@ exit 0
 
 $hookSh = @"
 #!/usr/bin/env bash
-# UserPromptSubmit / SessionStart / PreCompact hook — JSON envelope.
+# UserPromptSubmit / SessionStart / PreCompact hook  -  JSON envelope.
 raw="`$(cat)"
 event="`$(printf '%s' "`$raw" | awk -F'"' '/hook_event_name/{for(i=1;i<=NF;i++) if(`$i=="hook_event_name"){print `$(i+2); exit}}')"
 : "`${event:=UserPromptSubmit}"
@@ -149,7 +149,7 @@ exit 0
 # that opened a SKILL.md or references/*.md, stamp them into shim-state.json so PreCompact
 # can re-seed with the real loaded context.
 $stopPs = @'
-# Stop hook — update shim-state.json. Never fails the turn (always exits 0).
+# Stop hook  -  update shim-state.json. Never fails the turn (always exits 0).
 try {
     $raw = [Console]::In.ReadToEnd()
     $evt = $raw | ConvertFrom-Json
@@ -188,7 +188,7 @@ exit 0
 
 $stopSh = @'
 #!/usr/bin/env bash
-# Stop hook — update shim-state.json. Never fails the turn.
+# Stop hook  -  update shim-state.json. Never fails the turn.
 raw="$(cat)"
 state="$HOME/.claude/shim-state.json"
 mkdir -p "$(dirname "$state")"
@@ -267,7 +267,7 @@ $targets = @{
     'hooks\shim-stop.ps1'                  = $stopPs
     'hooks\shim-stop.sh'                   = $stopSh
     # Mirror into the game-re skill so `npx skills add` users ship with everything
-    # the bootstrap needs — no repo root required.
+    # the bootstrap needs  -  no repo root required.
     'skills\game-re\assets\CLAUDE.md.fragment'   = $fragment
     'skills\game-re\assets\shim.md'              = $style
     'skills\game-re\assets\shim-persona.ps1'     = $hookPs

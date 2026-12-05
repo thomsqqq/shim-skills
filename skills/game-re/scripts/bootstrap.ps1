@@ -15,7 +15,7 @@ if (Test-Path (Join-Path $assetsDir 'shim-persona.ps1')) {
 } elseif (Test-Path (Join-Path $repoRoot 'hooks\shim-persona.ps1')) {
     $src = 'root'
 } else {
-    Write-Host "[shim] ERROR: no assets found — run tools\build.ps1 first, or install via 'npx skills add'" -ForegroundColor Red
+    Write-Host "[shim] ERROR: no assets found  -  run tools\build.ps1 first, or install via 'npx skills add'" -ForegroundColor Red
     exit 1
 }
 

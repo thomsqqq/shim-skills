@@ -133,7 +133,7 @@ if (Test-Path $doctor) {
 
 Say ""
 if ($doctorRc -eq 0) {
-    Say "[shim] install complete — all checks passed." 'Green'
+    Say "[shim] install complete  -  all checks passed." 'Green'
 } else {
     Say "[shim] install complete BUT doctor reported issues above." 'Yellow'
     Say "       Re-run install.bat, or inspect manually with: tools\doctor.ps1" 'Yellow'

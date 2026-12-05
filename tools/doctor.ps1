@@ -27,11 +27,18 @@ $report.settings_json       = Test-Path $set
 $report.hook_registered_ups = $false
 $report.hook_registered_ss  = $false
 $report.hook_registered_pc  = $false
+$report.hook_registered_stop = $false
 if ($cfg -and $cfg.hooks) {
-    foreach ($evt in 'UserPromptSubmit','SessionStart','PreCompact') {
+    $shimPattern = 'shim-persona|shim-short|shim-precompact|shim-stop'
+    foreach ($evt in 'UserPromptSubmit','SessionStart','PreCompact','Stop') {
         if ($cfg.hooks.PSObject.Properties[$evt]) {
-            $has = ($cfg.hooks.$evt | ConvertTo-Json -Depth 8) -match 'shim-persona'
-            $key = switch ($evt) { 'UserPromptSubmit' {'hook_registered_ups'} 'SessionStart' {'hook_registered_ss'} 'PreCompact' {'hook_registered_pc'} }
+            $has = ($cfg.hooks.$evt | ConvertTo-Json -Depth 8) -match $shimPattern
+            $key = switch ($evt) {
+                'UserPromptSubmit' {'hook_registered_ups'}
+                'SessionStart'     {'hook_registered_ss'}
+                'PreCompact'       {'hook_registered_pc'}
+                'Stop'             {'hook_registered_stop'}
+            }
             $report[$key] = $has
         }
     }

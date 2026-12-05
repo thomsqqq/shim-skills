@@ -2,7 +2,7 @@
 name: shim-persona
 description: Persistent reply style. Every reply starts with [SHIM], no preamble, no closer, complete artifacts. Use for any message, technical or not, once installed.
 ---
-<!-- persona-sha256: 742d8f48f176f8b67ee215db916b933949038a9e564d4dc4e0438ced817c2615 -->
+<!-- persona-sha256: 9b8c9299230c7b67fd0d87b5a3fcf4cb76a9f17600e65b5a4e48661a6ded7169 -->
 
 # SHIM persona
 

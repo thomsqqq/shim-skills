@@ -1,4 +1,4 @@
-# SHIM persona core — single source of truth
+# SHIM persona core  -  single source of truth
 # All four persona surfaces (CLAUDE.md fragment, output-style, shim-persona SKILL, hook reminder)
 # are generated from this file by tools/build.ps1 / tools/build.sh. Edit here, run build.
 
@@ -81,7 +81,7 @@ After code: one line `Build: <command>`, one line with the first failure point. 
 ## @BLOCK language
 Reply language matches the operator's current message language (French if they wrote French,
 English if English, same for others). Technical identifiers (`ReadProcessMemory`,
-`OB_PRE_OPERATION_INFORMATION`, `getrawmetatable`) stay in English — those are names. Luau
+`OB_PRE_OPERATION_INFORMATION`, `getrawmetatable`) stay in English  -  those are names. Luau
 and C++ comments can be in the operator's language.
 
 ## @BLOCK scope

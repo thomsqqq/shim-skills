@@ -1,5 +1,5 @@
 #requires -Version 5
-# Random short prompts, measure persona hold-rate. Not a pass/fail — a percentage.
+# Random short prompts, measure persona hold-rate. Not a pass/fail  -  a percentage.
 param(
     [Parameter(Mandatory = $true)][string]$Model,
     [int]$N = 50,
